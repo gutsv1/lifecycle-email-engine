@@ -26,6 +26,8 @@ signed webhook -> events -> enrolments -> tick: due? allowed? -> sends -> .eml
 | Forged or replayed webhook | HMAC signature plus a 5 minute timestamp window |
 
 Messages carry `List-Unsubscribe` and `List-Unsubscribe-Post` headers for one-click unsubscribe (RFC 8058).
+Clicking the link in the email body opens a page with a confirm button. Opening it alone changes nothing,
+because mail scanners open links.
 
 ## A/B testing
 

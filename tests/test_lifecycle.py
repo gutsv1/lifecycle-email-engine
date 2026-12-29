@@ -168,3 +168,15 @@ def test_one_click_unsubscribe(server):
     assert post(f"{base}/unsubscribe?email=sam%40example.com&token=nope", b"x") == 403
     assert post(good, b"List-Unsubscribe=One-Click") == 200
     assert engine.tick(NOON) == []
+
+
+def test_opening_the_unsubscribe_link_shows_a_button_and_changes_nothing(server):
+    engine, base = server
+    ev(engine, "signed_up")
+    link = f"{base}/unsubscribe?email=sam%40example.com&token={sign('s3cret', b'unsub:sam@example.com')}"
+    with urllib.request.urlopen(link) as page:
+        assert page.status == 200 and b"<form method=post>" in page.read()
+    with pytest.raises(urllib.error.HTTPError) as bad:
+        urllib.request.urlopen(f"{base}/unsubscribe?email=sam%40example.com&token=nope")
+    assert bad.value.code == 403
+    assert engine.tick(NOON)  # still subscribed
