@@ -1,0 +1,168 @@
+{
+ "model": "qwen3-4b",
+ "used": 25,
+ "results": [
+  {
+   "company": "Willow Hair",
+   "about": "hair salon with three stylists",
+   "line": "Clients can now book hair appointments directly online, anytime.",
+   "used": true
+  },
+  {
+   "company": "Harbor Physio",
+   "about": "physiotherapy clinic for runners",
+   "line": "Runners can now book appointments with you at their convenience.",
+   "used": true
+  },
+  {
+   "company": "Paws and Co",
+   "about": "mobile dog grooming",
+   "line": "Clients can now book mobile grooming visits directly online.",
+   "used": true
+  },
+  {
+   "company": "",
+   "about": "private piano teacher",
+   "line": "Students can now book piano lessons at their convenience, anytime.",
+   "used": true
+  },
+  {
+   "company": "Northside Yoga",
+   "about": "yoga studio with evening classes",
+   "line": "Students can now book evening yoga classes online, anytime, without calling.",
+   "used": true
+  },
+  {
+   "company": "Lumen Dental",
+   "about": "family dental practice",
+   "line": "Patients can now book appointments online, anytime, without calling.",
+   "used": true
+  },
+  {
+   "company": "Oak & Iron",
+   "about": "barbershop",
+   "line": "Customers can now book appointments online and manage their visits easily.",
+   "used": true
+  },
+  {
+   "company": "Bright Minds",
+   "about": "maths tutoring for teenagers",
+   "line": "Teenagers can now book maths tutoring sessions at their convenience.",
+   "used": true
+  },
+  {
+   "company": "Studio Verde",
+   "about": "plant shop that runs terrarium workshops",
+   "line": "Workshop guests can now book a slot online and receive instant confirmation.",
+   "used": false
+  },
+  {
+   "company": "Kiln House",
+   "about": "pottery studio",
+   "line": "Students can now book pottery classes at their preferred time.",
+   "used": true
+  },
+  {
+   "company": "Swift Auto",
+   "about": "car repair garage",
+   "line": "Customers can now book car repairs at your garage without needing to call.",
+   "used": true
+  },
+  {
+   "company": "Mira Brows",
+   "about": "brow and lash technician",
+   "line": "Clients can now book brow and lash appointments directly online.",
+   "used": true
+  },
+  {
+   "company": "Peak Climbing",
+   "about": "indoor climbing gym",
+   "line": "Members can now book climbing sessions at their preferred time.",
+   "used": true
+  },
+  {
+   "company": "",
+   "about": "wedding photographer",
+   "line": "Clients can now book your wedding session directly online.",
+   "used": true
+  },
+  {
+   "company": "Riverside Vets",
+   "about": "veterinary clinic",
+   "line": "Pet parents can now book vet visits at a time that works for them.",
+   "used": true
+  },
+  {
+   "company": "The Quiet Room",
+   "about": "massage therapist",
+   "line": "Clients can now book a massage appointment directly online.",
+   "used": true
+  },
+  {
+   "company": "Fable Books",
+   "about": "bookshop with children's story hours",
+   "line": "Parents can now book story time slots easily online.",
+   "used": true
+  },
+  {
+   "company": "Trackside",
+   "about": "go-kart track for parties",
+   "line": "Partygoers can now book go-kart sessions online and instantly.",
+   "used": false
+  },
+  {
+   "company": "Anchor Legal",
+   "about": "small law office for tenants",
+   "line": "Tenants can now book appointments with your office at their convenience.",
+   "used": true
+  },
+  {
+   "company": "Salt & Lens",
+   "about": "portrait studio",
+   "line": "Clients can now book portrait sessions at your studio anytime.",
+   "used": true
+  },
+  {
+   "company": "Copper Kettle",
+   "about": "cooking classes at home",
+   "line": "Students can now book home cooking classes at their own convenience.",
+   "used": true
+  },
+  {
+   "company": "Second Gear",
+   "about": "bicycle repair",
+   "line": "Customers can now book a bike repair slot at your preferred time.",
+   "used": true
+  },
+  {
+   "company": "Blue Door",
+   "about": "escape room",
+   "line": "Guests can now book escape room sessions directly through your website.",
+   "used": true
+  },
+  {
+   "company": "Hearth Counselling",
+   "about": "couples counsellor",
+   "line": "Couples can now schedule sessions at a time that works for both of them.",
+   "used": true
+  },
+  {
+   "company": "Marlow Tattoo",
+   "about": "tattoo studio",
+   "line": "Clients can now book tattoo appointments directly online, anytime.",
+   "used": true
+  },
+  {
+   "company": "Greenline",
+   "about": "garden design",
+   "line": "Clients can now book garden design consultations at their convenience.",
+   "used": true
+  },
+  {
+   "company": "Tidy Nest",
+   "about": "house cleaning",
+   "line": "Clients can now book house cleaning visits directly through your schedule.",
+   "used": true
+  }
+ ]
+}

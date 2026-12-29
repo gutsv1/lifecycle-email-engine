@@ -1,0 +1,97 @@
+# The email flows. Edit this file to change who gets what and when. It is checked when the app starts.
+#
+# starts_on   the event that puts someone in the flow
+# goal        the event that ends it early, because they already did the thing
+# wait_days   days after the previous step (after the event, for the first step)
+# A and B     two versions of the same email. Leave B out to send only one.
+# test        planned before the test: the click rate you expect, and the smallest lift worth having
+#
+# You can use {first_name}, {company} and {opening} (one personal line), and links as [text](https://...).
+
+[[flow]]
+name = "welcome"
+starts_on = "signed_up"
+goal = "activated"
+
+[[flow.step]]
+wait_days = 0
+test = { baseline = 0.11, lift = 0.04 }
+
+[flow.step.A]
+subject = "Welcome to Bookwell"
+body = """
+Hi {first_name},
+
+{opening}
+
+Set up your first service and your booking page is live.
+
+[Add a service](https://app.bookwell.example/services/new)
+"""
+
+[flow.step.B]
+subject = "Your booking page is one step away"
+body = """
+Hi {first_name},
+
+{opening}
+
+Add one service and you can share your page today.
+
+[Finish my page](https://app.bookwell.example/services/new)
+"""
+
+[[flow.step]]
+wait_days = 2
+
+[flow.step.A]
+subject = "Add your first service"
+body = """
+Hi {first_name},
+
+It takes about two minutes. Reply if you get stuck.
+
+[Add a service](https://app.bookwell.example/services/new)
+"""
+
+[[flow.step]]
+wait_days = 4
+
+[flow.step.A]
+subject = "Need a hand setting up?"
+body = """
+Hi {first_name},
+
+Tell us what is in the way and we will help. Just reply to this email.
+"""
+
+[[flow]]
+name = "trial"
+starts_on = "trial_started"
+goal = "purchased"
+
+[[flow.step]]
+wait_days = 7
+
+[flow.step.A]
+subject = "Halfway through your trial"
+body = """
+Hi {first_name},
+
+Two settings are worth trying before your trial ends: reminders and deposits.
+
+[Switch on reminders](https://app.bookwell.example/settings/reminders)
+"""
+
+[[flow.step]]
+wait_days = 5
+
+[flow.step.A]
+subject = "Your trial ends in two days"
+body = """
+Hi {first_name},
+
+Pick a plan to keep your booking page open.
+
+[See the plans](https://app.bookwell.example/plans)
+"""

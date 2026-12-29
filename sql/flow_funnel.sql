@@ -5,9 +5,10 @@ WITH per_step AS (
          COUNT(DISTINCT CASE WHEN e.type = 'clicked'      THEN s.id END) AS clicked,
          COUNT(DISTINCT CASE WHEN e.type = 'unsubscribed' THEN s.id END) AS unsubscribed
   FROM sends s LEFT JOIN events e ON e.send_id = s.id
+  WHERE s.status = 'sent'
   GROUP BY s.flow, s.step
 )
-SELECT flow, step, sent, clicked, unsubscribed,
+SELECT flow, step + 1 AS step, sent, clicked, unsubscribed,
        ROUND(100.0 * clicked / sent, 1) AS click_pct,
        ROUND(100.0 * sent / LAG(sent) OVER (PARTITION BY flow ORDER BY step), 1) AS reached_from_previous_pct
 FROM per_step

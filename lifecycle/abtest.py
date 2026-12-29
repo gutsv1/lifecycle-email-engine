@@ -20,6 +20,10 @@ def p_value(x1: int, n1: int, x2: int, n2: int) -> float:
     return 1.0 if se == 0 else math.erfc(abs(x1 / n1 - x2 / n2) / se / math.sqrt(2))
 
 
+def plan(baseline: float, lift: float) -> str:
+    return f"{sample_size(baseline, lift):,} per version to see {baseline:.0%} become {baseline + lift:.0%}"
+
+
 def read(db: sqlite3.Connection, flow: str, step: int, baseline: float, lift: float) -> dict:
     arms = {r["variant"]: (r["clicked"], r["sent"]) for r in db.execute(SQL, {"flow": flow, "step": step})}
     needed = sample_size(baseline, lift)

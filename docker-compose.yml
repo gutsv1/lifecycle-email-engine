@@ -1,0 +1,29 @@
+# docker compose up --build
+# Real SMTP from end to end, but into a local inbox: nothing leaves your machine.
+#   Inbox   http://localhost:8025
+#   Report  http://localhost:8000/report   (password: demo)
+services:
+  app:
+    build: .
+    depends_on: [inbox]
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      COMPANY: Bookwell
+      FROM_EMAIL: hello@bookwell.example
+      POSTAL_ADDRESS: 1 Example Street, Exampletown
+      BASE_URL: http://localhost:8000
+      SECRET: local-demo-secret-only
+      EVENT_TOKEN: local-demo-token
+      REPORT_PASSWORD: demo
+      SEND_MODE: smtp
+      SMTP_HOST: inbox
+      SMTP_PORT: "1025"
+      SMTP_SECURITY: none
+      SEND_HOURS: 0-24
+      CHECK_EVERY: "5"
+    volumes: ["data:/app/data"]
+  inbox:
+    image: axllent/mailpit:v1.35.1
+    ports: ["127.0.0.1:8025:8025"]
+volumes:
+  data:

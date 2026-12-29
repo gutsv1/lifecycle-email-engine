@@ -4,14 +4,13 @@ The click and purchase behaviour is invented. The output shows the system workin
 """
 import json
 import random
-from pathlib import Path
 
 from . import abtest
 from .db import connect
 from .engine import Engine
 from .flows import DAY
+from .report import sql
 
-ROOT = Path(__file__).resolve().parent.parent
 START = 1_800_000_000 // DAY * DAY  # a midnight, UTC
 
 
@@ -33,6 +32,7 @@ def run(contacts: int = 3000, seed: int = 7) -> Engine:
     for hour in range(40 * 24):
         now = START + hour * 3600
         for send_id in engine.tick(now):
+            engine.mark(send_id, "sent", now)
             s = engine.db.execute(
                 "SELECT s.*, c.email FROM sends s JOIN contacts c ON c.id = s.contact_id WHERE s.id = ?",
                 (send_id,)).fetchone()
@@ -48,7 +48,7 @@ def run(contacts: int = 3000, seed: int = 7) -> Engine:
 
 
 def report(db, name: str) -> None:
-    rows = db.execute((ROOT / "sql" / f"{name}.sql").read_text()).fetchall()
+    rows = sql(db, name)
     print(f"\n{name}\n" + " | ".join(rows[0].keys()))
     for row in rows:
         print(" | ".join("" if v is None else str(v) for v in row))
@@ -58,5 +58,6 @@ if __name__ == "__main__":
     engine = run()
     report(engine.db, "flow_funnel")
     report(engine.db, "flow_goals")
-    print("\nA/B test on the first welcome email (decide on clicks, baseline 11%, smallest lift worth having 4 points)")
-    print(json.dumps(abtest.read(engine.db, "welcome", 0, baseline=0.11, lift=0.04), indent=2))
+    plan = engine.flows["welcome"].steps[0].test
+    print(f"\nA/B test on the first welcome email, decided on clicks. Planned size: {abtest.plan(**plan)}")
+    print(json.dumps(abtest.read(engine.db, "welcome", 0, **plan), indent=2))
